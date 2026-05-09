@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TokenTracker Premium</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/index.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar fixed-top luxury-glass-nav">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <div class="brand-icon"><i class="fa-solid fa-coins"></i></div>
+                <span>TokenTracker</span>
+                <span class="small fw-light text-muted">by Channey</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container main-content pb-5 mb-5 pt-5 mt-4" id="app-container">
+
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboard-view" class="app-view active">
+            <div class="d-flex justify-content-between align-items-end mb-4 mt-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">Overview</h1>
+                    <p class="text-secondary mb-0 small">Your token business at a glance</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <div class="card luxury-glass stat-card h-100">
+                        <div class="card-body">
+                            <div class="stat-icon bg-primary-soft text-primary mb-2">
+                                <i class="fa-solid fa-circle-notch"></i>
+                            </div>
+                            <h6 class="card-title text-secondary small mb-1">Outstanding</h6>
+                            <h3 class="fw-bold mb-0" id="dash-outstanding">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card luxury-glass stat-card h-100">
+                        <div class="card-body">
+                            <div class="stat-icon bg-success-soft text-success mb-2">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                            </div>
+                            <h6 class="card-title text-secondary small mb-1">Cash Collected</h6>
+                            <h3 class="fw-bold mb-0 text-success" id="dash-cash">₱0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Recent Logs</h5>
+                <button class="btn btn-sm btn-light rounded-pill px-3" onclick="app.navigate('distribution-view')">View
+                    All</button>
+            </div>
+
+            <div class="card luxury-glass border-0">
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush bg-transparent" id="dash-recent-logs">
+                        <!-- Populated by JS -->
+                        <li class="list-group-item bg-transparent text-center text-muted py-4">No recent activity</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTS VIEW -->
+        <section id="clients-view" class="app-view d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">Clients</h1>
+                    <p class="text-secondary mb-0 small" id="clients-count">0 total clients</p>
+                </div>
+                <button class="btn btn-primary rounded-circle magnetic-element shadow-sm"
+                    style="width:45px; height:45px;" data-bs-toggle="modal" data-bs-target="#clientModal">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="search-bar mb-4">
+                <div class="input-group luxury-glass rounded-pill overflow-hidden">
+                    <span class="input-group-text bg-transparent border-0 text-muted ps-3"><i
+                            class="fa-solid fa-search"></i></span>
+                    <input type="text" id="client-search" class="form-control bg-transparent border-0 shadow-none py-2"
+                        placeholder="Search clients...">
+                </div>
+            </div>
+
+            <div class="client-list d-flex flex-column gap-3" id="client-list-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- DISTRIBUTION VIEW -->
+        <section id="distribution-view" class="app-view d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">Distribution</h1>
+                    <p class="text-secondary mb-0 small">Log tokens given or returned</p>
+                </div>
+                <button class="btn btn-primary rounded-circle magnetic-element shadow-sm"
+                    style="width:45px; height:45px;" data-bs-toggle="modal" data-bs-target="#logModal"
+                    id="btn-open-log-modal">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <div class="input-group mb-2 luxury-glass rounded overflow-hidden">
+                    <span class="input-group-text bg-transparent border-0 text-muted ps-3 pe-2"><i class="fa-solid fa-search small"></i></span>
+                    <input type="text" id="filter-client-search" class="form-control bg-transparent border-0 shadow-none py-2" placeholder="Search client filter...">
+                </div>
+                <input type="hidden" id="filter-client-select" value="all">
+                <div class="custom-select-list luxury-glass border-0 shadow-sm" id="filter-client-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="distribution-list d-flex flex-column gap-3" id="distribution-list-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Bottom App Bar -->
+    <div class="bottom-nav luxury-glass-nav fixed-bottom d-flex justify-content-around align-items-center pb-safe">
+        <button class="nav-item active" data-target="dashboard-view">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Overview</span>
+        </button>
+        <button class="nav-item" data-target="clients-view">
+            <i class="fa-solid fa-users"></i>
+            <span>Clients</span>
+        </button>
+        <button class="nav-item" data-target="distribution-view">
+            <i class="fa-solid fa-right-left"></i>
+            <span>Logs</span>
+        </button>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Add/Edit Client Modal -->
+    <div class="modal fade" id="clientModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content luxury-glass border-0">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="clientModalTitle">Add Client</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="client-form">
+                        <input type="hidden" id="client-id">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary fw-medium">Client Name</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="client-name"
+                                required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-secondary fw-medium">Contact Number</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="client-phone"
+                                placeholder="Optional">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold magnetic-element">Save
+                            Client</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Log Modal -->
+    <div class="modal fade" id="logModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content luxury-glass border-0">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold">Log Tokens</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="log-form">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary fw-medium">Client</label>
+                            <div class="input-group mb-2 luxury-glass rounded overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-muted ps-2 pe-1"><i class="fa-solid fa-search small"></i></span>
+                                <input type="text" id="log-client-search" class="form-control bg-transparent border-0 shadow-none py-1" placeholder="Search client...">
+                            </div>
+                            <input type="hidden" id="log-client-id">
+                            <div class="custom-select-list bg-light border-0" id="log-client-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary fw-medium">Action</label>
+                            <div class="d-flex gap-2">
+                                <input type="radio" class="btn-check" name="log-action" id="action-given" value="given"
+                                    checked>
+                                <label class="btn btn-outline-primary w-100 py-2 rounded-3" for="action-given">Given
+                                    (+)</label>
+
+                                <input type="radio" class="btn-check" name="log-action" id="action-return-token"
+                                    value="returned_token">
+                                <label class="btn btn-outline-success w-100 py-2 rounded-3"
+                                    for="action-return-token">Return Token (-)</label>
+
+                                <input type="radio" class="btn-check" name="log-action" id="action-return-cash"
+                                    value="returned_cash">
+                                <label class="btn btn-outline-success w-100 py-2 rounded-3" for="action-return-cash">Pay
+                                    Cash (-)</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary fw-medium">Token Quantity</label>
+                            <input type="number" class="form-control form-control-lg bg-light border-0" id="log-amount"
+                                required min="1" placeholder="e.g. 100">
+                        </div>
+                        <div class="mb-4 d-none" id="cash-value-container">
+                            <label class="form-label small text-secondary fw-medium">Cash Paid (₱)</label>
+                            <input type="number" class="form-control form-control-lg bg-light border-0" id="log-cash"
+                                min="0" step="0.01" placeholder="e.g. 500">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold magnetic-element">Save
+                            Log</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/index.js"></script>
+</body>
+
+</html>
